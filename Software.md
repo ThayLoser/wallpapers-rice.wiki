@@ -17,10 +17,11 @@ Before modifying any application configuration, run `Backup-Configs.ps1` to save
 
 ## YASB
 
+- **Status**: Populated (`config.yaml`, `styles.css`, and bar preview included)
 - **Upstream**: [amnweb/yasb](https://github.com/amnweb/yasb) ([YASB Wiki](https://github.com/amnweb/yasb/wiki))
 - **Module Slot**: [`configs/software/yasb/`](https://github.com/ThayLoser/wallpapers-rice/tree/main/configs/software/yasb)
 - **Target Path**: `%USERPROFILE%\.config\yasb`
-- **Role**: Highly configurable Windows status bar written in Python and QML. Imports `pywal16`-generated CSS variables into `styles.css` to adapt bar surfaces, widget pills, and accent text dynamically.
+- **Role**: Highly configurable Windows status bar written in Python and QML. `styles.css` imports the default `%USERPROFILE%\.cache\wal\colors.css` generated automatically by `pywal16` (no custom template required), pairs `JetBrainsMono NFP` and `Segoe Fluent Icons`, and integrates optionally with `komorebi` + `whkd`.
 
 ## Komorebi
 
