@@ -19,5 +19,6 @@ This setup is built and tested primarily on **Windows 11** with **PowerShell 7+*
 
 ## Want to Contribute
 
+- [Komorebi + whkd configs](https://github.com/ThayLoser/wallpapers-rice/wiki/What-to-contribute#komorebi--whkd) — Contributions of tested companion configs, keybindings, and setup instructions would be appreciated.
 - [What to contribute](https://github.com/ThayLoser/wallpapers-rice/wiki/What-to-contribute) — See high-impact ways to help expand the setup.
 - [Rules for contributing](https://github.com/ThayLoser/wallpapers-rice/wiki/Contributing) — Branch workflow, local testing rules, and AI policy.

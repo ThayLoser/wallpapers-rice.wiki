@@ -23,12 +23,15 @@ Before modifying any application configuration, run `Backup-Configs.ps1` to save
 - **Target Path**: `%USERPROFILE%\.config\yasb`
 - **Role**: Highly configurable Windows status bar written in Python and QML. `styles.css` imports the default `%USERPROFILE%\.cache\wal\colors.css` generated automatically by `pywal16` (no custom template required), pairs `JetBrainsMono NFP` and `Segoe Fluent Icons`, and integrates optionally with `komorebi` + `whkd`.
 
+Komorebi + whkd companion configs are not included. [Contributions of tested configs are welcome](https://github.com/ThayLoser/wallpapers-rice/wiki/What-to-contribute#komorebi--whkd).
+
 ## Komorebi
 
+- **Status**: Ready Slot (documentation only; contributions welcome)
 - **Upstream**: [LGUG2Z/komorebi](https://github.com/LGUG2Z/komorebi)
 - **Module Slot**: [`configs/software/komorebi/`](https://github.com/ThayLoser/wallpapers-rice/tree/main/configs/software/komorebi)
 - **Target Path**: `%USERPROFILE%\.config\komorebi`
-- **Role**: Tiling window manager for Windows. Syncs active/inactive window border colors and workspace indicators with `pywal16` accent colors.
+- **Role**: Tiling window manager for Windows, paired with whkd for keybindings. [Tested configs and documented `pywal16` border-color integration are welcome contributions](https://github.com/ThayLoser/wallpapers-rice/wiki/What-to-contribute#komorebi--whkd).
 
 ## Nilesoft Shell
 

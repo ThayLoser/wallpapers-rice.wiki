@@ -8,7 +8,7 @@
 
 ## How Palette Integration Works
 
-Wallpaper Rice keeps `pywal16` as the single source of truth for desktop colors. When you run `wal -i` (or `scripts/Apply-Wallpaper.ps1`), generated palette files in `%USERPROFILE%\.cache\wal` drive every connected application and terminal tool:
+Wallpaper Rice uses `pywal16` as the source of desktop colors. Running `wal -i` (or `scripts/Apply-Wallpaper.ps1`) generates palette files in `%USERPROFILE%\.cache\wal`. YASB imports the generated CSS; other modules need their own configuration or templates. The diagram shows the intended integration flow:
 
 ```mermaid
 flowchart LR
@@ -17,6 +17,8 @@ flowchart LR
   CACHE --> SW["Desktop Software (YASB, Komorebi, VS Code, Browsers)"]
   CACHE --> CLI["CLI Tools (Oh My Posh, Fastfetch, Cava, Yazi)"]
 ```
+
+Komorebi + whkd companion configs and palette integration are open contribution opportunities. [Tested configs and setup instructions would be appreciated](https://github.com/ThayLoser/wallpapers-rice/wiki/What-to-contribute#komorebi--whkd).
 
 ## Back Up Your Existing Configs First
 
