@@ -38,5 +38,6 @@ AI tools are welcome to assist with drafting, learning, and scripting, **provide
 
 - You personally understand, review, and test every change you submit on Windows 11.
 - All PR descriptions, issue reports, and discussion comments are written in your own voice with genuine human reasoning—not unedited AI-generated filler.
+- **No AI-generated images or wallpapers**: AI-generated wallpapers, artwork, banners, screenshots, and derived color palettes are strictly prohibited anywhere in the repository. Verify image provenance before submitting.
 
 Pull requests that violate these expectations may be closed without further notice.

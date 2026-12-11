@@ -19,9 +19,9 @@ Contributions of tested Komorebi + whkd configs would be appreciated. The [Komor
 2. **Spicetify Integration (WIP)**:
    - Reliable `pywal16` → `spicetify` theme refresh flow on Windows 11 without breaking Spotify client updates.
 3. **Desktop Showcase Screenshots (`assets/`)**:
-   - Real Windows 11 desktop screenshots (`preview-dark.png`, `preview-light.png`) showcasing the setup in action.
+   - Real Windows 11 desktop screenshots (`preview-dark.png`, `preview-light.png`) showcasing the setup with non-AI-generated wallpapers (no AI-generated images or mockups).
 4. **Curated Wallpapers (`wallpapers/`)**:
-   - High-contrast, `<= 5 MB` wallpapers accompanied by full source, creator, and license attribution in `wallpapers/README.md`.
+   - Verified human-made (no AI-generated), high-contrast, `<= 5 MB` wallpapers accompanied by full source, creator, and license attribution in `wallpapers/README.md`.
 5. **Documentation & Compatibility Notes**:
    - Troubleshooting tips, Windows 10 edge-case notes, or clearer per-module customization steps.
 

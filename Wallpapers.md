@@ -21,6 +21,7 @@ Curated wallpapers live directly in [`wallpapers/`](https://github.com/ThayLoser
 - **Filename format**: `<category>-<name>.<jpg|png|webp>` in lowercase kebab-case (for example, `landscape-nordic-fjord.jpg`).
 - **Size limit**: Keep committed images **5 MB or smaller** (`<= 5 MB`) so cloning remains lightweight without Git LFS.
 - **Attribution required**: Every committed wallpaper must include its filename, source URL, artist/creator, and license/permission in [`wallpapers/README.md`](https://github.com/ThayLoser/wallpapers-rice/blob/main/wallpapers/README.md).
+- **No AI-generated images**: AI-generated wallpapers and artwork are strictly not allowed. Every committed wallpaper must be verified human-made artwork or authentic photography with traceable provenance.
 
 ## Sample Color Palettes
 
