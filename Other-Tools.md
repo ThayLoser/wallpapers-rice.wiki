@@ -8,7 +8,7 @@
 
 ## Core Setup Utilities
 
-The main repository includes four safe PowerShell 7+ scripts under [`scripts/`](https://github.com/ThayLoser/wallpapers-rice/tree/main/scripts):
+The main repo has five PowerShell 7+ helpers in [`scripts/`](https://github.com/ThayLoser/wallpapers-rice/tree/main/scripts). Here’s what each one does:
 
 | Script | Purpose | Safety Mode |
 |---|---|---|
@@ -16,11 +16,12 @@ The main repository includes four safe PowerShell 7+ scripts under [`scripts/`](
 | `Backup-Configs.ps1` | Saves timestamped backups under `%USERPROFILE%\.config\wallpapers-rice-backups\` | Supports `-WhatIf` and `manifest.json` |
 | `Apply-Wallpaper.ps1` | Validates image path, invokes `wal -i`, and checks `.cache\wal\colors.json` | Supports `-WhatIf`, `-Light`, `-SkipWallpaperSet` |
 | `Test-RepoQuality.ps1` | Validates links, anchors, JSON/YAML/PS1 syntax, secrets, and Wiki sync | Read-only (`-Json` supported) |
+| `Show-Palette.ps1` | Previews saved palette swatches, HEX values, and foreground/background contrast | Read-only (`-PalettePath` or `-All`) |
 
 ## Recommended Fonts
 
-- **Segoe Fluent Icons**: Included by default on Windows 11 and used by YASB and native Fluent UI widgets. Windows 10 users should install it manually from Microsoft's font package.
-- **Nerd Fonts**: Install a patched Nerd Font (such as `JetBrainsMono Nerd Font` or `CaskaydiaCove Nerd Font`) so terminal prompts (Oh My Posh), Fastfetch, and Yazi icons render without missing-glyph boxes:
+- **Segoe Fluent Icons**: Windows 11 includes this font. Windows 10 users can install it from Microsoft’s font package. YASB and Windows Fluent UI widgets use it.
+- **Nerd Fonts**: Install a patched font such as `JetBrainsMono Nerd Font` or `CaskaydiaCove Nerd Font` so Oh My Posh, Fastfetch, and Yazi can show their icons:
 
 ```powershell
 # Example via Scoop (nerd-fonts bucket)
@@ -30,5 +31,5 @@ scoop install nerd-fonts/JetBrainsMono-NF
 
 ## Windows 11 Quality-of-Life Notes
 
-- Keep animations lightweight and avoid running redundant background taskbar/launcher daemons alongside YASB + Komorebi + THide.
-- When running Windows 10, double-check transparency/acrylic compatibility in Windhawk and YASB before reporting UI glitches.
+- Keep animations light. Running extra taskbar or launcher daemons alongside YASB, Komorebi, and THide can duplicate work.
+- On Windows 10, check Windhawk and YASB transparency settings when acrylic effects look wrong.

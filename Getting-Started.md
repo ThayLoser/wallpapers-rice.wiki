@@ -5,17 +5,18 @@
 - [Prerequisites](#prerequisites)
 - [Install pywal16](#install-pywal16)
 - [Choose a Wallpaper and Generate a Color Palette](#choose-a-wallpaper-and-generate-a-color-palette)
+- [Preview a Saved Palette](#preview-a-saved-palette)
 - [Use the Color Palette](#use-the-color-palette)
 
 ## Prerequisites
 
-Before generating palettes or applying configurations, verify your Windows 11 environment has:
+Before you start, make sure Windows 11 has these tools installed:
 
 - [PowerShell 7+](https://github.com/PowerShell/PowerShell) (`pwsh`)
 - [Python 3.5+](https://www.python.org/downloads/) (current stable Python 3.x recommended)
 - [ImageMagick](https://imagemagick.org)
 
-If you have cloned the [main repository](https://github.com/ThayLoser/wallpapers-rice), run the read-only environment check script:
+If you cloned the [main repository](https://github.com/ThayLoser/wallpapers-rice), let the read-only check confirm what’s installed:
 
 ```powershell
 pwsh -NoProfile -File .\scripts\Check-Prerequisites.ps1 -IncludeOptional
@@ -23,9 +24,9 @@ pwsh -NoProfile -File .\scripts\Check-Prerequisites.ps1 -IncludeOptional
 
 ## Install pywal16
 
-This setup uses [pywal16](https://github.com/eylles/pywal16), an actively maintained 16-color fork of `pywal`, to extract dominant tones from your wallpaper and export theme files on the fly.
+Wallpaper Rice uses [pywal16](https://github.com/eylles/pywal16), a 16-color fork of `pywal`, to pull colors from your wallpaper and write theme files.
 
-Follow the upstream [pywal16 installation guide](https://github.com/eylles/pywal16#installation) or run these steps in PowerShell 7+:
+You can follow the [pywal16 installation guide](https://github.com/eylles/pywal16#installation) or install it from PowerShell 7+:
 
 1. Verify Python is installed:
 
@@ -53,12 +54,12 @@ Follow the upstream [pywal16 installation guide](https://github.com/eylles/pywal
 
 ## Choose a Wallpaper and Generate a Color Palette
 
-Pick a wallpaper image to anchor your color scheme:
+Choose an image to set the colors for your desktop:
 
-- Browse the [wallpapers directory](https://github.com/ThayLoser/wallpapers-rice/tree/main/wallpapers) in the main repository, or choose any high-resolution `.jpg` / `.png` / `.webp` image on your machine.
-- Prefer images with clear contrast and distinct accent colors for the cleanest 16-color output.
+- Browse the main repository’s [wallpapers directory](https://github.com/ThayLoser/wallpapers-rice/tree/main/wallpapers), or use a high-resolution `.jpg`, `.png`, or `.webp` file from your machine.
+- Images with clear contrast and a few distinct accent colors tend to produce the most useful palettes.
 
-You can use the repository's safe wrapper script (supports `-WhatIf` dry-runs) or invoke `wal` directly:
+Use the repository wrapper to preview the change with `-WhatIf`, or run `wal` yourself:
 
 ```powershell
 # Using the repository wrapper (recommended)
@@ -69,7 +70,7 @@ pwsh -NoProfile -File .\scripts\Apply-Wallpaper.ps1 -WallpaperPath "$env:USERPRO
 wal -i "$env:USERPROFILE\Pictures\Wallpapers\sample.jpg"
 ```
 
-Your desktop wallpaper updates and `pywal16` writes palette files (`.json`, `.css`, `.ps1`, `.sh`) under `%USERPROFILE%\.cache\wal`. Example `colors.json` output (also available in [sample-nordic-slate.example.json](https://github.com/ThayLoser/wallpapers-rice/blob/main/color_palettes/sample-nordic-slate.example.json)):
+Your wallpaper changes, and `pywal16` writes palette files (`.json`, `.css`, `.ps1`, `.sh`) to `%USERPROFILE%\.cache\wal`. Here’s an example `colors.json`, also saved as [sample-nordic-slate.example.json](https://github.com/ThayLoser/wallpapers-rice/blob/main/color_palettes/sample-nordic-slate.example.json):
 
 ```json
 {
@@ -102,10 +103,24 @@ Your desktop wallpaper updates and `pywal16` writes palette files (`.json`, `.cs
 }
 ```
 
-And voila! You now have a live wallpaper-derived palette ready for downstream tools.
+That’s it. Your new palette is ready for tools that use it.
+
+## Preview a Saved Palette
+
+Take a look at a saved palette before changing your wallpaper or live cache:
+
+```powershell
+# Preview one saved palette
+pwsh -NoProfile -File .\scripts\Show-Palette.ps1 -PalettePath ".\color_palettes\landscape-golden-ridge.json" -NoColor
+
+# Preview every JSON palette
+pwsh -NoProfile -File .\scripts\Show-Palette.ps1 -All -NoColor
+```
+
+The read-only preview shows the wallpaper path, foreground/background contrast, and all 16 color slots in HEX. Leave off `-NoColor` in a terminal that supports ANSI true-color swatches.
 
 ## Use the Color Palette
 
-Native Windows 11 surfaces (default taskbar, File Explorer context menus, and shell prompts) offer limited palette customization on their own. Wallpaper Rice pairs `pywal16` with lightweight, open-source Windows software and CLI tools that consume generated colors cleanly.
+Windows gives you few ways to recolor the taskbar, File Explorer menus, or shell prompts. Wallpaper Rice connects `pywal16` palettes to Windows apps and command-line tools that can use them.
 
 Continue to [Customization](https://github.com/ThayLoser/wallpapers-rice/wiki/Customization).
